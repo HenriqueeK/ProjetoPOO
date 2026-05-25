@@ -1,56 +1,50 @@
 package controller;
 
-import model.Hospede;
 import java.util.ArrayList;
 import model.Hospede;
+import apoio.Entrada;
 
 public class ControlaHospede {
+    ArrayList<Hospede> listaHospedes = new ArrayList();
+    int serial = 1;
 
-    private ArrayList<Hospede> hospedes = new ArrayList();
-    private int codigo = 1;
-
-    public void salvar(Hospede hospede) {
-        hospede.setCodigo(codigo);
-        hospedes.add(hospede);
-        codigo++;
+    public void salvar(Hospede h) {
+        h.setCodigo(serial);
+        listaHospedes.add(h);
+        serial += 1;
     }
 
     public void imprimir() {
-        if (hospedes.isEmpty()) {
-            System.out.println("Nenhum hóspede cadastrado.");
-            return;
+        System.out.println("Imprimindo hóspedes");
+        for (int i = 0; i < listaHospedes.size(); i++) {
+            listaHospedes.get(i).imprimeAtributos();
         }
-        for (int i = 0; i < hospedes.size(); i++) {
-            hospedes.get(i).imprimeAtributos();
-        }
+        System.out.println("Finalizando impressão");
     }
 
     public Hospede procura(int codigo) {
-        for (int i = 0; i < hospedes.size(); i++) {
-            if (hospedes.get(i).getCodigo() == codigo) {
-                return hospedes.get(i);
+        for (int i = 0; i < listaHospedes.size(); i++) {
+            Hospede h = listaHospedes.get(i);
+            if (h.getCodigo() == codigo) {
+                return h;
             }
         }
         return null;
     }
 
-    public void editar(int codigo, String nome, String cpf, String telefone, String email, String dataNascimento) {
-        Hospede temp = procura(codigo);
-        if (temp != null) {
-            temp.setNome(nome);
-            temp.setCpf(cpf);
-            temp.setTelefone(telefone);
-            temp.setEmail(email);
-            temp.setDataNascimento(dataNascimento);
-        }
+    public void excluir(Hospede h) {
+        listaHospedes.remove(h);
     }
 
-    public void excluir(int codigo) {
-        Hospede temp = procura(codigo);
-        hospedes.remove(temp);
+    public void editar(Hospede h) {
+        h.setNome(Entrada.leiaString("Informe o nome do hóspede"));
+        h.setCpf(Entrada.leiaString("Informe o CPF do hóspede"));
+        h.setTelefone(Entrada.leiaString("Informe o telefone do hóspede"));
+        h.setEmail(Entrada.leiaString("Informe o email do hóspede"));
+        h.setDataNascimento(Entrada.leiaString("Informe a data de nascimento (dd/mm/aaaa)"));
     }
 
-    public void excluir(Hospede hospede) {
-        hospedes.remove(hospede);
+    public void sizeArray() {
+        System.out.println(listaHospedes.size());
     }
 }

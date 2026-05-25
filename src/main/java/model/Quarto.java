@@ -28,36 +28,47 @@ public class Quarto {
     public int getCodigo() {
         return codigo; 
     }
+    
     public void setCodigo(int codigo) {
         this.codigo = codigo; 
     }
+    
     public int getNumero() {
         return numero; 
     }
+    
     public void setNumero(int numero) {
         this.numero = numero; 
     }
+    
     public String getTipo() {
         return tipo; 
     }
+    
     public void setTipo(String tipo) {
         this.tipo = tipo; 
     }
+    
     public double getPrecoDiaria() {
         return precoDiaria; 
     }
+    
     public void setPrecoDiaria(double precoDiaria) {
         this.precoDiaria = precoDiaria; 
     }
+    
     public int getCapacidade() {
         return capacidade; 
     }
+    
     public void setCapacidade(int capacidade) {
         this.capacidade = capacidade; 
     }
+    
     public boolean isDisponivel() {
         return disponivel; 
     }
+    
     public void setDisponivel(boolean disponivel) {
         this.disponivel = disponivel; 
     }

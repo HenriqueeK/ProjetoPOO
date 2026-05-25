@@ -1,58 +1,53 @@
 package controller;
 
-import model.Quarto;
 import java.util.ArrayList;
+import model.Quarto;
+import apoio.Entrada;
 
 public class ControlaQuarto {
+    ArrayList<Quarto> listaQuartos = new ArrayList();
+    int serial = 1;
 
-    private ArrayList<Quarto> quartos = new ArrayList();
-    private int codigo = 1;
-
-    public void salvar(Quarto quarto) {
-        quarto.setCodigo(codigo);
-        quartos.add(quarto);
-        codigo++;
+    public void salvar(Quarto q) {
+        q.setCodigo(serial);
+        listaQuartos.add(q);
+        serial += 1;
     }
 
     public void imprimir() {
-        if (quartos.isEmpty()) {
-            System.out.println("Nenhum quarto cadastrado.");
-            return;
+        System.out.println("Imprimindo quartos");
+        for (int i = 0; i < listaQuartos.size(); i++) {
+            listaQuartos.get(i).imprimeAtributos();
         }
-        for (int i = 0; i < quartos.size(); i++) {
-            quartos.get(i).imprimeAtributos();
-        }
+        System.out.println("Finalizando impressão dos quartos");
     }
 
     public Quarto procura(int codigo) {
-        for (int i = 0; i < quartos.size(); i++) {
-            if (quartos.get(i).getCodigo() == codigo) {
-                return quartos.get(i);
+        for (int i = 0; i < listaQuartos.size(); i++) {
+            Quarto q = listaQuartos.get(i);
+            if (q.getCodigo() == codigo) {
+                return q;
             }
         }
         return null;
     }
 
-    public void editar(int codigo, String tipo, double precoDiaria, int capacidade, boolean disponivel) {
-        Quarto temp = procura(codigo);
-        if (temp != null) {
-            temp.setTipo(tipo);
-            temp.setPrecoDiaria(precoDiaria);
-            temp.setCapacidade(capacidade);
-            temp.setDisponivel(disponivel);
-        }
+    public void excluir(Quarto q) {
+        listaQuartos.remove(q);
     }
 
-    public void excluir(int codigo) {
-        Quarto temp = procura(codigo);
-        quartos.remove(temp);
+    public void editar(Quarto q) {
+        q.setTipo(Entrada.leiaString("Informe o tipo do quarto"));
+        q.setPrecoDiaria(Entrada.leiaDouble("Informe o preço da diária"));
+        q.setCapacidade(Entrada.leiaInt("Informe a capacidade do quarto"));
+        q.setDisponivel(Entrada.leiaBoolean("O quarto está disponível? (true/false)"));
     }
 
-    public void excluir(Quarto quarto) {
-        quartos.remove(quarto);
+    public void sizeArray() {
+        System.out.println(listaQuartos.size());
     }
 
     public ArrayList<Quarto> getQuartos() {
-        return quartos;
+        return listaQuartos;
     }
 }

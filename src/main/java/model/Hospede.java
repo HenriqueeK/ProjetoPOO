@@ -24,40 +24,41 @@ public class Hospede {
         this.dataNascimento = dataNascimento;
     }
 
+    
     public String getNome() {
         return nome;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public String getTelefone() {
-        return telefone;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getDataNascimento() {
-        return dataNascimento;
     }
 
     public void setNome(String nome) {
         this.nome = nome;
     }
 
+    public String getCpf() {
+        return cpf;
+    }
+
     public void setCpf(String cpf) {
         this.cpf = cpf;
+    }
+
+    public String getTelefone() {
+        return telefone;
     }
 
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getDataNascimento() {
+        return dataNascimento;
     }
 
     public void setDataNascimento(String dataNascimento) {
@@ -65,6 +66,7 @@ public class Hospede {
     }
 
     public void imprimeAtributos() {
+        System.out.println("Código: " + codigo);
         System.out.println("Nome: " + nome);
         System.out.println("CPF: " + cpf);
         System.out.println("Telefone: " + telefone);

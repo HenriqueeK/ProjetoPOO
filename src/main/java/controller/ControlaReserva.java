@@ -1,53 +1,48 @@
 package controller;
 
-import model.Reserva;
 import java.util.ArrayList;
+import model.Reserva;
+import apoio.Entrada;
 
 public class ControlaReserva {
+    ArrayList<Reserva> listaReservas = new ArrayList();
+    int serial = 1;
 
-    private ArrayList<Reserva> reservas = new ArrayList();
-    private int codigo = 1;
-
-    public void salvar(Reserva reserva) {
-        reserva.setCodigo(codigo);
-        reservas.add(reserva);
-        codigo++;
+    public void salvar(Reserva r) {
+        r.setCodigo(serial);
+        listaReservas.add(r);
+        serial += 1;
     }
 
     public void imprimir() {
-        if (reservas.isEmpty()) {
-            System.out.println("Nenhuma reserva cadastrada.");
-            return;
+        System.out.println("####### Imprimindo reservas #######");
+        for (int i = 0; i < listaReservas.size(); i++) {
+            listaReservas.get(i).imprimeAtributos();
         }
-        for (int i = 0; i < reservas.size(); i++) {
-            reservas.get(i).imprimeAtributos();
-        }
+        System.out.println("####### Finalizando impressão #######");
     }
 
     public Reserva procura(int codigo) {
-        for (int i = 0; i < reservas.size(); i++) {
-            if (reservas.get(i).getCodigo() == codigo) {
-                return reservas.get(i);
+        for (int i = 0; i < listaReservas.size(); i++) {
+            Reserva r = listaReservas.get(i);
+            if (r.getCodigo() == codigo) {
+                return r;
             }
         }
         return null;
     }
 
-    public void editar(int codigo, String dataEntrada, String dataSaida, double valorTotal) {
-        Reserva temp = procura(codigo);
-        if (temp != null) {
-            temp.setDataEntrada(dataEntrada);
-            temp.setDataSaida(dataSaida);
-            temp.setValorTotal(valorTotal);
-        }
+    public void excluir(Reserva r) {
+        listaReservas.remove(r);
     }
 
-    public void excluir(int codigo) {
-        Reserva temp = procura(codigo);
-        reservas.remove(temp);
+    public void editar(Reserva r) {
+        r.setDataEntrada(Entrada.leiaString("Informe a data de entrada (dd/mm/aaaa)"));
+        r.setDataSaida(Entrada.leiaString("Informe a data de saída (dd/mm/aaaa)"));
+        r.setValorTotal(Entrada.leiaDouble("Informe o valor total da reserva"));
     }
 
-    public void excluir(Reserva reserva) {
-        reservas.remove(reserva);
+    public void sizeArray() {
+        System.out.println(listaReservas.size());
     }
 }

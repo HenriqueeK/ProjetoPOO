@@ -25,10 +25,11 @@ public class Reserva {
         this.valorTotal = valorTotal;
         this.hospede = hospede;
     }
-
+    
     public void adicionarQuarto(Quarto quarto) {
         quartos.add(quarto); 
     }
+    
     public void removerQuarto(Quarto quarto) {
         quartos.remove(quarto); 
     }
@@ -36,33 +37,43 @@ public class Reserva {
     public int getCodigo() {
         return codigo; 
     }
+    
     public void setCodigo(int codigo) {
         this.codigo = codigo; 
     }
+    
     public String getDataEntrada() {
         return dataEntrada; 
     }
+    
     public void setDataEntrada(String dataEntrada) {
         this.dataEntrada = dataEntrada; 
     }
+    
     public String getDataSaida() {
         return dataSaida; 
     }
+    
     public void setDataSaida(String dataSaida) {
         this.dataSaida = dataSaida; 
     }
+    
     public double getValorTotal() {
         return valorTotal; 
     }
+    
     public void setValorTotal(double valorTotal) {
         this.valorTotal = valorTotal; 
     }
+    
     public Hospede getHospede() {
         return hospede; 
     }
+    
     public void setHospede(Hospede hospede) {
         this.hospede = hospede; 
     }
+    
     public ArrayList<Quarto> getQuartos() {
         return quartos; 
     }
@@ -74,9 +85,11 @@ public class Reserva {
         System.out.println("Valor Total: R$ " + valorTotal);
         System.out.println("Hóspede: " + hospede.getNome() + " (CPF: " + hospede.getCpf() + ")");
         System.out.println("Quartos reservados:");
-        for (int i = 0; i < quartos.size(); i++) {
+        for (int i = 0; i < this.quartos.size(); i++) {
             Quarto q = quartos.get(i);
-            System.out.println("  - Quarto " + q.getNumero() + " | Tipo: " + q.getTipo() + " | R$ " + q.getPrecoDiaria() + "/dia");
+            q.imprimeAtributos();
         }
+        System.out.println("##");
+        
     }
 }
