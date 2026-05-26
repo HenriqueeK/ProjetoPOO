@@ -22,16 +22,6 @@ public class ControlaReserva {
         System.out.println("####### Finalizando impressão #######");
     }
 
-    public Reserva procura(int codigo) {
-        for (int i = 0; i < listaReservas.size(); i++) {
-            Reserva r = listaReservas.get(i);
-            if (r.getCodigo() == codigo) {
-                return r;
-            }
-        }
-        return null;
-    }
-
     public void excluir(Reserva r) {
         listaReservas.remove(r);
     }

@@ -1,8 +1,0 @@
-apoio/Entrada.class
-model/Quarto.class
-model/Reserva.class
-com/mycompany/sisitemahospedagem/SisitemaHospedagem.class
-controller/ControlaQuarto.class
-controller/ControlaHospede.class
-model/Hospede.class
-controller/ControlaReserva.class

@@ -22,16 +22,6 @@ public class ControlaHospede {
         System.out.println("Finalizando impressão");
     }
 
-    public Hospede procura(int codigo) {
-        for (int i = 0; i < listaHospedes.size(); i++) {
-            Hospede h = listaHospedes.get(i);
-            if (h.getCodigo() == codigo) {
-                return h;
-            }
-        }
-        return null;
-    }
-
     public void excluir(Hospede h) {
         listaHospedes.remove(h);
     }

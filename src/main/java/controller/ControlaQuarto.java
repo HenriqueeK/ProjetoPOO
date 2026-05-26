@@ -22,16 +22,6 @@ public class ControlaQuarto {
         System.out.println("Finalizando impressão dos quartos");
     }
 
-    public Quarto procura(int codigo) {
-        for (int i = 0; i < listaQuartos.size(); i++) {
-            Quarto q = listaQuartos.get(i);
-            if (q.getCodigo() == codigo) {
-                return q;
-            }
-        }
-        return null;
-    }
-
     public void excluir(Quarto q) {
         listaQuartos.remove(q);
     }
